@@ -1,0 +1,52 @@
+/* Kabachok Games — Brand Design Tokens */
+:root {
+  /* Palette */
+  --kg-forest-dark: #0B3D27;
+  --kg-forest-mid: #124C33;
+  --kg-forest-deep: #072A1B;
+  --kg-green: #4CAF50;
+  --kg-lime: #CFF46A;
+  --kg-yellow: #FFD34D;
+  --kg-yellow-hover: #FFC42E;
+  --kg-cream: #FFF8E6;
+  --kg-cream-soft: #F6EED6;
+  --kg-ink: #0B3D27;
+  --kg-ink-muted: #24523B;
+  --kg-ink-soft: rgba(11, 61, 39, 0.64);
+  --kg-ink-on-dark: #FFF8E6;
+  --kg-ink-on-dark-muted: #D9ECDF;
+  --kg-rule-light: rgba(11, 61, 39, 0.16);
+  --kg-rule-dark: rgba(255, 248, 230, 0.22);
+  --kg-track-dark: rgba(255, 248, 230, 0.14);
+  --kg-focus: #FFD34D;
+  --kg-focus-light: #0B3D27;
+  --kg-backdrop: rgba(7, 42, 27, 0.92);
+
+  /* Typography */
+  --kg-font-display: 'Fredoka', 'Rubik', 'Nunito', system-ui, sans-serif;
+  --kg-font-body: 'Nunito', 'Rubik', system-ui, -apple-system, sans-serif;
+
+  /* Scale & Layout */
+  --kg-container: 1240px;
+  --kg-gutter: clamp(1.25rem, 4vw, 3rem);
+  --kg-gap: clamp(1.5rem, 3vw, 2.5rem);
+  --kg-radius-sm: 14px;
+  --kg-radius-md: 22px;
+  --kg-radius-lg: 28px;
+  --kg-radius-pill: 999px;
+
+  /* Sticker Borders & Hard Offset Shadows */
+  --kg-stroke-sm: 2px solid var(--kg-forest-dark);
+  --kg-stroke-md: 3px solid var(--kg-forest-dark);
+  --kg-stroke-lg: 4px solid var(--kg-forest-dark);
+  --kg-stroke-on-dark: 2.5px solid var(--kg-cream);
+  --kg-shadow-btn: 0 5px 0 var(--kg-forest-dark);
+  --kg-shadow-btn-sm: 0 3px 0 var(--kg-forest-dark);
+  --kg-shadow-btn-active: 0 1px 0 var(--kg-forest-dark);
+  --kg-shadow-art: 8px 8px 0 var(--kg-forest-dark);
+  --kg-shadow-art-dark: 0 12px 0 var(--kg-forest-deep);
+
+  /* Motion */
+  --kg-ease-ui: cubic-bezier(0.16, 1, 0.3, 1);
+  --kg-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}

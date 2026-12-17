@@ -1,0 +1,840 @@
+/* Hallmark · v2.0.0 · genre: playful · theme: kabachok-custom · shape: greenhouse-stage · signature: live-splash-and-real-game-switcher */
+/* critique: real Siege Rigs screenshots; Fredoka+Rubik display type; unboxed floating mascot; exponential ease-out; 4px spacing scale */
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--kg-cream);
+  border-bottom: 2px solid var(--kg-rule-light);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 80px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.brand-emblem {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--kg-radius-sm);
+  border: var(--kg-stroke-sm);
+  object-fit: cover;
+  transition: transform 0.2s var(--kg-ease-ui);
+}
+
+.brand-link:hover .brand-emblem {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.brand-name {
+  font-family: var(--kg-font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--kg-ink);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  list-style: none;
+  padding: 0;
+}
+
+.nav-links a {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--kg-ink);
+  padding: 0.35rem 0.2rem;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--kg-green);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.2s var(--kg-ease-smooth);
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Sound toggle (plain icon button, no tinted coin) */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--kg-radius-sm);
+  color: var(--kg-ink);
+  transition: transform 0.14s var(--kg-ease-ui), color 0.14s ease;
+}
+
+.icon-btn:hover {
+  color: var(--kg-green);
+  transform: translateY(-2px);
+}
+
+.icon-btn:active {
+  transform: translateY(1px);
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Language segmented pill (4px scale) */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--kg-radius-pill);
+  background-color: var(--kg-cream-soft);
+  border: var(--kg-stroke-sm);
+}
+
+.lang-btn {
+  padding: 4px 12px;
+  border-radius: var(--kg-radius-pill);
+  font-family: var(--kg-font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--kg-ink-soft);
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s var(--kg-ease-ui);
+}
+
+.lang-btn[aria-pressed='true'] {
+  background-color: var(--kg-yellow);
+  color: var(--kg-ink);
+}
+
+.lang-btn:active {
+  transform: scale(0.95);
+}
+
+/* ==========================================================================
+   Buttons (One filled primary style + outlined secondary)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding: 12px 28px;
+  border-radius: var(--kg-radius-pill);
+  font-family: var(--kg-font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--kg-ink);
+  background-color: var(--kg-yellow);
+  border: var(--kg-stroke-md);
+  box-shadow: var(--kg-shadow-btn);
+  user-select: none;
+  transition: transform 0.14s var(--kg-ease-ui), box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.btn:hover {
+  background-color: var(--kg-yellow-hover);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: var(--kg-shadow-btn-active);
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btn--compact {
+  min-height: 40px;
+  padding: 8px 20px;
+  font-size: 0.94rem;
+  box-shadow: var(--kg-shadow-btn-sm);
+}
+
+.btn--secondary {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.btn--secondary:hover {
+  background-color: var(--kg-cream-soft);
+}
+
+.band--dark .btn--secondary,
+.splash-modal .btn--secondary {
+  color: var(--kg-ink-on-dark);
+  border-color: var(--kg-cream);
+}
+
+.band--dark .btn--secondary:hover,
+.splash-modal .btn--secondary:hover {
+  background-color: var(--kg-forest-mid);
+}
+
+.btn--lime {
+  background-color: var(--kg-lime);
+}
+
+.btn--lime:hover {
+  background-color: var(--kg-yellow);
+}
+
+/* Focus visible (explicit here too for single-file CSS checks) */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--kg-focus-light);
+  outline-offset: 3px;
+  transition: none;
+}
+
+.band--dark a:focus-visible,
+.band--dark button:focus-visible,
+.splash-modal a:focus-visible,
+.splash-modal button:focus-visible {
+  outline-color: var(--kg-focus);
+}
+
+/* ==========================================================================
+   Hero — Above the fold at 1280x800
+   ========================================================================== */
+.hero {
+  padding-block: clamp(2.25rem, 5vw, 4rem) clamp(3rem, 6vw, 4.75rem);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  gap: var(--kg-gap);
+  align-items: center;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-title {
+  font-size: clamp(2.85rem, 5.4vw, 4.4rem);
+  line-height: 1.02;
+  color: var(--kg-ink);
+  text-wrap: balance;
+}
+
+.hero-lead {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  font-size: clamp(1.08rem, 1.5vw, 1.24rem);
+  color: var(--kg-ink-muted);
+}
+
+.hero-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-stage {
+  position: relative;
+  min-width: 0;
+}
+
+.hero-art-frame {
+  border-radius: var(--kg-radius-lg);
+  border: var(--kg-stroke-lg);
+  box-shadow: var(--kg-shadow-art);
+  overflow: hidden;
+  background-color: var(--kg-green);
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  transition: transform 0.22s var(--kg-ease-smooth);
+}
+
+.hero-art-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.hero-sticker {
+  position: absolute;
+  left: -12px;
+  bottom: -16px;
+  padding: 8px 16px;
+  border-radius: var(--kg-radius-sm);
+  background-color: var(--kg-lime);
+  border: var(--kg-stroke-md);
+  box-shadow: var(--kg-shadow-btn-sm);
+  font-family: var(--kg-font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--kg-ink);
+  transform: rotate(-2deg) translate3d(var(--sx, 0px), var(--sy, 0px), 0);
+  transition: transform 0.22s var(--kg-ease-smooth);
+}
+
+/* ==========================================================================
+   Dark Forest & Cream Contrast Bands
+   ========================================================================== */
+.band--dark {
+  background-color: var(--kg-forest-dark);
+  color: var(--kg-ink-on-dark);
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.band--light {
+  background-color: var(--kg-cream);
+  color: var(--kg-ink);
+  padding-block: clamp(3.75rem, 7vw, 6rem);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.section-title {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.section-note {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--kg-lime);
+}
+
+/* ==========================================================================
+   Featured Game — Real Siege Rigs Screenshots + Interactive Switcher
+   ========================================================================== */
+.game-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: var(--kg-gap);
+  align-items: center;
+}
+
+.game-media {
+  min-width: 0;
+}
+
+.game-screen-wrap {
+  border-radius: var(--kg-radius-lg);
+  border: 3px solid var(--kg-lime);
+  box-shadow: var(--kg-shadow-art-dark);
+  overflow: hidden;
+  background-color: var(--kg-forest-deep);
+}
+
+.game-screen {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: opacity 0.18s ease, transform 0.3s var(--kg-ease-smooth);
+}
+
+.game-screen.is-switching {
+  opacity: 0.35;
+  transform: scale(0.985);
+}
+
+.shot-tabs {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.shot-tab {
+  padding: 8px 20px;
+  border-radius: var(--kg-radius-pill);
+  font-family: var(--kg-font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--kg-ink-on-dark);
+  background-color: var(--kg-forest-mid);
+  border: 2px solid var(--kg-rule-dark);
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s var(--kg-ease-ui);
+}
+
+.shot-tab:hover {
+  transform: translateY(-2px);
+  border-color: var(--kg-lime);
+}
+
+.shot-tab[aria-selected='true'] {
+  background-color: var(--kg-lime);
+  color: var(--kg-ink);
+  border-color: var(--kg-lime);
+}
+
+.game-info {
+  min-width: 0;
+}
+
+.game-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--kg-radius-sm);
+  background-color: var(--kg-yellow);
+  color: var(--kg-ink);
+  font-family: var(--kg-font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.game-name {
+  margin-top: 0.9rem;
+  font-size: clamp(2.1rem, 3.6vw, 2.9rem);
+  line-height: 1.08;
+  color: var(--kg-ink-on-dark);
+  text-wrap: balance;
+}
+
+.game-genre {
+  margin-top: 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--kg-lime);
+}
+
+.game-desc {
+  margin-top: 1.1rem;
+  font-size: 1.05rem;
+  color: var(--kg-ink-on-dark-muted);
+}
+
+.game-tags {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.game-tags li {
+  padding: 4px 12px;
+  border-radius: var(--kg-radius-sm);
+  background-color: var(--kg-forest-mid);
+  border: 1.5px solid var(--kg-green);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--kg-ink-on-dark);
+}
+
+.game-cta {
+  margin-top: 1.75rem;
+}
+
+/* ==========================================================================
+   Section 3 — How We Grow Games (Open Airy Layout + Unboxed Floating Mascot)
+   ========================================================================== */
+.craft-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.craft-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.craft-item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  padding-bottom: 1.75rem;
+  border-bottom: 2px solid var(--kg-rule-light);
+  transition: transform 0.2s var(--kg-ease-ui);
+}
+
+.craft-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.craft-item:hover {
+  transform: translateX(6px);
+}
+
+.craft-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  border: var(--kg-stroke-md);
+  box-shadow: var(--kg-shadow-btn-sm);
+  font-family: var(--kg-font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--kg-ink);
+  background-color: var(--kg-yellow);
+}
+
+.craft-num--lime {
+  background-color: var(--kg-lime);
+}
+
+.craft-num--forest {
+  background-color: var(--kg-forest-dark);
+  color: var(--kg-lime);
+}
+
+.craft-item h3 {
+  font-size: 1.35rem;
+  color: var(--kg-ink);
+}
+
+.craft-item p {
+  margin-top: 0.35rem;
+  font-size: 1rem;
+  color: var(--kg-ink-muted);
+}
+
+.craft-mascot-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.craft-mascot {
+  width: min(410px, 100%);
+  border-radius: var(--kg-radius-lg);
+  animation: gentleFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+/* ==========================================================================
+   Section 4 — Interactive Studio Splash Kit
+   ========================================================================== */
+.splash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+  gap: var(--kg-gap);
+  align-items: center;
+}
+
+.splash-desc {
+  margin-top: 1rem;
+  font-size: 1.05rem;
+  color: var(--kg-ink-on-dark-muted);
+  max-width: 30rem;
+}
+
+.splash-actions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.splash-preview {
+  border-radius: var(--kg-radius-lg);
+  border: var(--kg-stroke-on-dark);
+  box-shadow: var(--kg-shadow-art-dark);
+  background-color: var(--kg-forest-dark);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.splash-logo {
+  width: min(330px, 85%);
+  border-radius: var(--kg-radius-sm);
+}
+
+.loader-stage {
+  position: relative;
+  width: 100%;
+  padding-top: 56px;
+}
+
+.loader-runner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 68px;
+  height: 68px;
+  pointer-events: none;
+  transform: translateX(var(--runner-x, 0px));
+  transition: transform 0.14s linear;
+}
+
+.loader-runner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: runnerHop 0.34s ease-in-out infinite alternate;
+}
+
+@keyframes runnerHop {
+  from {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(-6px) rotate(4deg);
+  }
+}
+
+.loader-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-family: var(--kg-font-display);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.loader-pct {
+  color: var(--kg-lime);
+  font-variant-numeric: tabular-nums;
+}
+
+.loader-track {
+  width: 100%;
+  height: 24px;
+  border-radius: var(--kg-radius-sm);
+  background-color: var(--kg-track-dark);
+  border: 2.5px solid var(--kg-cream);
+  overflow: hidden;
+}
+
+.loader-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--kg-radius-sm);
+  background: linear-gradient(90deg, var(--kg-green) 0%, var(--kg-lime) 72%, var(--kg-yellow) 100%);
+  transform-origin: left center;
+  transform: scaleX(var(--progress, 0.78));
+  transition: transform 0.14s linear;
+}
+
+/* ==========================================================================
+   Footer Mast
+   ========================================================================== */
+.site-footer {
+  background-color: var(--kg-cream);
+  border-top: var(--kg-stroke-md);
+  padding-block: clamp(2.75rem, 5vw, 4rem) 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: var(--kg-gap);
+  align-items: start;
+}
+
+.footer-wordmark {
+  font-family: var(--kg-font-display);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  color: var(--kg-ink);
+  text-wrap: balance;
+}
+
+.footer-tagline {
+  margin-top: 0.5rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--kg-ink-muted);
+}
+
+.footer-heading {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--kg-ink-soft);
+  margin-bottom: 0.75rem;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-links a {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--kg-ink);
+}
+
+.footer-links a:hover {
+  color: var(--kg-green);
+}
+
+.footer-bottom {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--kg-rule-light);
+  font-size: 0.9rem;
+  color: var(--kg-ink-soft);
+}
+
+/* ==========================================================================
+   Fullscreen Splash Intro Modal
+   ========================================================================== */
+.splash-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--kg-gutter);
+  background-color: var(--kg-backdrop);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.splash-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.splash-modal-box {
+  width: min(560px, 100%);
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border-radius: var(--kg-radius-lg);
+  background-color: var(--kg-forest-dark);
+  border: 3px solid var(--kg-cream);
+  box-shadow: var(--kg-shadow-art-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  color: var(--kg-ink-on-dark);
+  transform: scale(0.95);
+  transition: transform 0.24s var(--kg-ease-ui);
+}
+
+.splash-modal.is-open .splash-modal-box {
+  transform: scale(1);
+}
+
+/* ==========================================================================
+   Scroll Reveal (Progressive Enhancement)
+   ========================================================================== */
+.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s var(--kg-ease-smooth), transform 0.5s var(--kg-ease-smooth);
+}
+
+.js-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .craft-mascot,
+  .loader-runner img {
+    animation: none;
+  }
+
+  .js-ready .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Responsive (Tablet & Mobile 375px+)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero-grid,
+  .game-grid,
+  .craft-grid,
+  .splash-grid,
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-sticker {
+    left: 12px;
+    bottom: -14px;
+  }
+
+  .craft-mascot {
+    width: min(300px, 82%);
+  }
+}
+
+@media (max-width: 520px) {
+  .btn--nav {
+    display: none;
+  }
+
+  .hero-actions .btn,
+  .splash-actions .btn {
+    width: 100%;
+  }
+}

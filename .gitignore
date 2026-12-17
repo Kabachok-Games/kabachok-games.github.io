@@ -1,0 +1,33 @@
+# Design source files & heavy FigCraft exports (kept local, not deployed to GitHub Pages)
+design/
+*.fig
+*.figcraft
+*.psd
+*.ai
+
+# Hallmark local scratch & render artifacts
+.hallmark/
+
+# OS & filesystem junk
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs, caches & temporary files
+*.log
+*.tmp
+*.bak
+node_modules/
+dist/
+.cache/

@@ -1,0 +1,114 @@
+/* Hallmark Floor Baseline */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: var(--kg-cream);
+  color: var(--kg-ink);
+  font-family: var(--kg-font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--kg-font-display);
+  font-weight: 700;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Instant keyboard focus rings & disabled state (Hallmark Floor #6) */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--kg-focus-light);
+  outline-offset: 3px;
+  transition: none;
+}
+
+button:disabled,
+[aria-disabled='true'] {
+  opacity: 0.48;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.band--dark a:focus-visible,
+.band--dark button:focus-visible,
+.splash-modal a:focus-visible,
+.splash-modal button:focus-visible {
+  outline-color: var(--kg-focus);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--kg-container);
+  margin-inline: auto;
+  padding-inline: var(--kg-gutter);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

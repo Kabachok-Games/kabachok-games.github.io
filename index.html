@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kabachok Games: Выращиваем браузерные игры</title>
+  <meta name="description" content="Kabachok Games: независимая инди-студия быстрых 2D и 3D браузерных игр. We Grow Games." />
+  <meta property="og:title" content="Kabachok Games: Выращиваем игры" />
+  <meta property="og:description" content="Независимая инди-студия быстрых 2D и 3D-игр прямо в браузере." />
+  <meta property="og:image" content="assets/hero-greenhouse.jpg" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="#top" aria-label="Kabachok Games">
+        <img class="brand-emblem" src="assets/emblem.png" alt="Kabachok Games" width="44" height="44" />
+        <span class="brand-name">Kabachok Games</span>
+      </a>
+
+      <nav aria-label="Основная навигация">
+        <ul class="nav-links">
+          <li><a href="#games" data-i18n="nav.games">Игры</a></li>
+          <li><a href="#craft" data-i18n="nav.studio">О студии</a></li>
+          <li><a href="#splash" data-i18n="nav.splash">Сплеш-кит</a></li>
+          <li><a href="https://github.com/Kabachok-Games" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="soundToggle" type="button" aria-pressed="true" aria-label="Звук кликов">
+          <svg id="soundIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Язык">
+          <button class="lang-btn" type="button" data-lang="ru" aria-pressed="true">RU</button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a class="btn btn--compact btn--nav" href="#games" data-i18n="nav.cta">Наши игры</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title" data-i18n="hero.title">Выращиваем браузерные игры</h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            Независимая инди-студия быстрых 2D и 3D-игр. Открыл в браузере и сразу в дело, на телефоне или ПК.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#games" data-i18n="hero.primary">Смотреть игры</a>
+            <button class="btn btn--secondary" id="openSplashHero" type="button" data-i18n="hero.secondary">Сплеш-интро</button>
+          </div>
+        </div>
+
+        <div class="hero-stage" id="heroStage">
+          <div class="hero-art-frame" id="heroArt">
+            <img
+              class="hero-art-img"
+              src="assets/hero-greenhouse.jpg"
+              alt="Теплица студии Kabachok Games с маскотом Кабачком и прорастающими джойстиками"
+              width="1152"
+              height="864"
+            />
+          </div>
+          <div class="hero-sticker" id="heroSticker">2D / 3D / WebGL / 60 FPS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Game: Real Siege Rigs Screenshots -->
+    <section class="band--dark" id="games">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="games.title">Первый урожай</h2>
+          <p class="section-note" data-i18n="games.note">Скоро на Яндекс Играх</p>
+        </div>
+
+        <div class="game-grid reveal">
+          <div class="game-media">
+            <div class="game-screen-wrap">
+              <img
+                class="game-screen"
+                id="gameScreen"
+                src="assets/games/siege-rigs-garage.jpg"
+                alt="Штурмобили: экран 3D-гаража с боевой машиной"
+                width="1100"
+                height="688"
+              />
+            </div>
+
+            <div class="shot-tabs" role="tablist" aria-label="Скриншоты игры Штурмобили">
+              <button class="shot-tab" type="button" role="tab" aria-selected="true" data-shot="garage" data-i18n="games.shotGarage">Гараж</button>
+              <button class="shot-tab" type="button" role="tab" aria-selected="false" data-shot="combat" data-i18n="games.shotCombat">Бой</button>
+              <button class="shot-tab" type="button" role="tab" aria-selected="false" data-shot="desert" data-i18n="games.shotDesert">Пустыня</button>
+            </div>
+          </div>
+
+          <div class="game-info">
+            <span class="game-status" data-i18n="games.status">В разработке</span>
+            <h3 class="game-name" data-i18n="games.name">Штурмобили</h3>
+            <p class="game-genre">3D Reverse Tower Defense</p>
+            <p class="game-desc" data-i18n="games.desc">
+              Собирай штурмовую колонну из Броненосцев, Искр и Жуков, включай ЭМИ и щит в нужную секунду и разноси укреплённый штаб за пять атак.
+            </p>
+            <ul class="game-tags">
+              <li data-i18n="games.tag1">Яндекс Игры</li>
+              <li data-i18n="games.tag2">Телефон и ПК</li>
+              <li>Three.js</li>
+            </ul>
+            <div class="game-cta">
+              <a class="btn" href="https://github.com/Kabachok-Games" target="_blank" rel="noopener noreferrer" data-i18n="games.cta">Следить на GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Craft: Airy Layout + Unboxed Floating Mascot -->
+    <section class="band--light" id="craft">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="craft.title">Как мы выращиваем игры</h2>
+        </div>
+
+        <div class="craft-grid">
+          <ol class="craft-list">
+            <li class="craft-item reveal">
+              <span class="craft-num">01</span>
+              <div>
+                <h3 data-i18n="craft.c1Title">Мгновенный старт в один клик</h3>
+                <p data-i18n="craft.c1Desc">Лёгкие WebGL и Canvas-сборки, которые открываются за пару секунд на любом телефоне и ПК без скачиваний.</p>
+              </div>
+            </li>
+            <li class="craft-item reveal">
+              <span class="craft-num craft-num--lime">02</span>
+              <div>
+                <h3 data-i18n="craft.c2Title">Сочный тактильный отклик</h3>
+                <p data-i18n="craft.c2Desc">Живой Web Audio, физика попаданий, плавные 60 FPS и управление, одинаково удобное мышью и одним пальцем.</p>
+              </div>
+            </li>
+            <li class="craft-item reveal">
+              <span class="craft-num craft-num--forest">03</span>
+              <div>
+                <h3 data-i18n="craft.c3Title">Чиловый вайб без духоты</h3>
+                <p data-i18n="craft.c3Desc">Понятная механика с первой секунды, честные награды и ноль лишнего визуального шума на экране.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="craft-mascot-wrap reveal">
+            <img
+              class="craft-mascot"
+              src="assets/mascot-gamer.png"
+              alt="Маскот Кабачок держит геймпад и радуется победе"
+              width="1024"
+              height="1024"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Splash Kit -->
+    <section class="band--dark" id="splash">
+      <div class="container splash-grid">
+        <div class="reveal">
+          <h2 class="section-title" data-i18n="splash.title">Фирменный сплеш-кит студии</h2>
+          <p class="splash-desc" data-i18n="splash.desc">
+            Каждая игра Kabachok Games открывается узнаваемым экраном загрузки с бегущим кабачком, едиными токенами и быстрым входом в геймплей.
+          </p>
+          <div class="splash-actions">
+            <button class="btn btn--lime" id="replayInlineSplash" type="button" data-i18n="splash.replay">Повторить загрузку</button>
+            <button class="btn btn--secondary" id="openSplashModal" type="button" data-i18n="splash.fullscreen">На весь экран</button>
+          </div>
+        </div>
+
+        <div class="splash-preview reveal">
+          <img class="splash-logo" src="assets/logo-mark-clean.png" alt="Kabachok Games" width="1344" height="756" loading="lazy" />
+
+          <div class="loader-stage" id="inlineLoaderStage">
+            <div class="loader-runner" id="inlineRunner">
+              <img src="assets/mascot-running.png" alt="" width="68" height="68" />
+            </div>
+            <div class="loader-meta">
+              <span id="inlineStatus" data-i18n="splash.loading">Загрузка…</span>
+              <span class="loader-pct" id="inlinePct">78%</span>
+            </div>
+            <div class="loader-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78" id="inlineTrack">
+              <div class="loader-fill" id="inlineFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-wordmark">Kabachok Games</p>
+          <p class="footer-tagline" data-i18n="footer.tagline">Выращиваем игры быстро и сочно, прямо в браузере.</p>
+        </div>
+
+        <div>
+          <p class="footer-heading" data-i18n="footer.heading">Площадки и ссылки</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Kabachok-Games" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="#games" data-i18n="footer.yandex">Яндекс Игры (скоро)</a></li>
+            <li><a href="#splash" data-i18n="footer.kit">Сплеш-кит студии</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="footer-bottom" data-i18n="footer.copy">© 2026 Kabachok Games. Все права выращены на грядке.</p>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Splash Intro Modal -->
+  <div class="splash-modal" id="splashModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="splash-modal-box">
+      <h2 class="sr-only" id="modalTitle">Kabachok Games Splash Intro</h2>
+      <img class="splash-logo" src="assets/logo-mark-clean.png" alt="Kabachok Games" width="1344" height="756" />
+
+      <div class="loader-stage" id="modalLoaderStage">
+        <div class="loader-runner" id="modalRunner">
+          <img src="assets/mascot-running.png" alt="" width="68" height="68" />
+        </div>
+        <div class="loader-meta">
+          <span id="modalStatus" data-i18n="splash.loading">Загрузка…</span>
+          <span class="loader-pct" id="modalPct">0%</span>
+        </div>
+        <div class="loader-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="modalTrack">
+          <div class="loader-fill" id="modalFill"></div>
+        </div>
+      </div>
+
+      <button class="btn btn--secondary btn--compact" id="closeSplashModal" type="button" data-i18n="splash.close">Закрыть</button>
+    </div>
+  </div>
+
+  <script src="scripts/app.js" defer></script>
+</body>
+</html>
